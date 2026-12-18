@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Store Midut — Semua Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b1530;
+        --bg-2: #101e42;
+        --surface: #16244d;
+        --surface-2: #1b2c5c;
+        --ink: #f4f6ff;
+        --ink-soft: #b9c4e8;
+        --line: #2b3d75;
+        --pink: #ff7fab;
+        --pink-deep: #e84e83;
+        --pink-soft: rgba(255, 127, 171, 0.16);
+        --mint: #7fe7c4;
+        --mint-deep: #2fbf94;
+        --mint-soft: rgba(127, 231, 196, 0.14);
+        --gold: #ffd166;
+        --shadow: 0 12px 30px rgba(2, 6, 24, 0.45);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        line-height: 1.5;
+        background:
+          radial-gradient(1.5px 1.5px at 12% 8%, rgba(255,255,255,.9), transparent 60%),
+          radial-gradient(1px 1px at 82% 5%, rgba(255,255,255,.8), transparent 60%),
+          radial-gradient(1.5px 1.5px at 68% 16%, rgba(255,209,102,.9), transparent 60%),
+          radial-gradient(1px 1px at 28% 22%, rgba(255,255,255,.7), transparent 60%),
+          radial-gradient(1.5px 1.5px at 92% 30%, rgba(255,255,255,.8), transparent 60%),
+          radial-gradient(1px 1px at 6% 38%, rgba(127,231,196,.8), transparent 60%),
+          radial-gradient(1.5px 1.5px at 45% 6%, rgba(255,255,255,.75), transparent 60%),
+          radial-gradient(1px 1px at 58% 34%, rgba(255,255,255,.6), transparent 60%),
+          radial-gradient(1px 1px at 18% 55%, rgba(255,255,255,.55), transparent 60%),
+          radial-gradient(1.5px 1.5px at 88% 62%, rgba(255,127,171,.8), transparent 60%),
+          radial-gradient(1px 1px at 38% 72%, rgba(255,255,255,.5), transparent 60%),
+          radial-gradient(1px 1px at 74% 84%, rgba(255,255,255,.55), transparent 60%),
+          radial-gradient(640px 340px at 85% -80px, rgba(232,78,131,.22), transparent 70%),
+          radial-gradient(560px 320px at -10% 26%, rgba(47,191,148,.16), transparent 70%),
+          linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+        min-height: 100vh;
+      }
+      .wrap {
+        position: relative;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 38px 20px 40px;
+      }
+      .moon {
+        position: absolute;
+        top: 22px; right: 26px;
+        width: 34px; height: 34px;
+        color: var(--gold);
+        opacity: .9;
+      }
+
+      /* ---------- Profil ---------- */
+      .profile { text-align: center; }
+      .avatar {
+        width: 116px; height: 116px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        padding: 4px;
+        background: conic-gradient(from 210deg, var(--pink), var(--mint), var(--gold), var(--pink));
+        box-shadow: var(--shadow);
+      }
+      .avatar-inner {
+        width: 100%; height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 30%, #22366e, #131f45 75%);
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      .avatar svg { width: 92px; height: 92px; margin-top: 10px; }
+      h1 {
+        margin: 0;
+        font-family: "Baloo 2", "Plus Jakarta Sans", sans-serif;
+        font-size: 2.15rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: 0.01em;
+      }
+      h1 .midut { color: var(--pink); }
+      .handle {
+        margin: 5px 0 0;
+        font-weight: 700;
+        color: var(--mint);
+        font-size: 0.95rem;
+      }
+      .tagline {
+        margin: 12px auto 0;
+        max-width: 350px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      .badges {
+        margin-top: 16px;
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      }
+      .badge {
+        font-size: 0.78rem; font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+      .badge b { color: var(--ink); }
+
+      /* ---------- Tombol link ---------- */
+      .links { margin-top: 28px; display: grid; gap: 12px; }
+      a.link-card {
+        display: flex; align-items: center; gap: 14px;
+        min-height: 66px;
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        color: var(--ink);
+        text-decoration: none;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      a.link-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+      a.link-card:active { transform: translateY(0); }
+      a.link-card:focus-visible, a.product:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+      .ic {
+        flex: 0 0 auto;
+        width: 45px; height: 45px;
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--pink-soft);
+        color: var(--pink);
+      }
+      .ic.mint { background: var(--mint-soft); color: var(--mint); }
+      .ic.gold { background: rgba(255, 209, 102, 0.15); color: var(--gold); }
+      .ic svg { width: 24px; height: 24px; }
+      .link-text { flex: 1 1 auto; min-width: 0; }
+      .link-title { font-weight: 800; font-size: 1rem; display: block; }
+      .link-sub { font-size: 0.83rem; color: var(--ink-soft); display: block; }
+      .arrow { flex: 0 0 auto; color: var(--ink-soft); }
+      .arrow svg { width: 20px; height: 20px; display: block; }
+      a.link-card.primary {
+        background: linear-gradient(120deg, var(--pink-deep), #f06292);
+        border-color: transparent;
+        color: #ffffff;
+      }
+      a.link-card.primary .link-sub { color: rgba(255,255,255,0.88); }
+      a.link-card.primary .ic { background: rgba(255,255,255,0.2); color: #ffffff; }
+      a.link-card.primary .arrow { color: rgba(255,255,255,0.85); }
+
+      /* ---------- Judul bagian ---------- */
+      .section-head {
+        margin: 36px 4px 14px;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-family: "Baloo 2", "Plus Jakarta Sans", sans-serif;
+        font-size: 1.3rem; font-weight: 800;
+      }
+      .section-head span { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; text-align: right; }
+
+      /* ---------- Produk ---------- */
+      .products { display: grid; gap: 10px; }
+      a.product {
+        display: flex; align-items: center; gap: 12px;
+        min-height: 62px;
+        padding: 13px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: var(--ink);
+        text-decoration: none;
+        transition: border-color 0.15s ease;
+      }
+      a.product:hover { border-color: var(--mint); }
+      .product-info { flex: 1 1 auto; min-width: 0; }
+      .product-name { font-weight: 800; font-size: 0.96rem; display: block; }
+      .product-desc { font-size: 0.8rem; color: var(--ink-soft); display: block; }
+      .price {
+        flex: 0 0 auto;
+        text-align: right;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--mint);
+        white-space: nowrap;
+      }
+      .price small { display: block; font-weight: 600; font-size: 0.7rem; color: var(--ink-soft); }
+      .price.ask { color: var(--pink); font-size: 0.85rem; }
+
+      /* ---------- Catatan ---------- */
+      .note {
+        margin-top: 28px;
+        background: var(--surface-2);
+        border: 1px dashed var(--mint-deep);
+        border-radius: 15px;
+        padding: 16px 18px;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+      .note strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 0.94rem; }
+      .pay-methods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+      .pay-methods span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-weight: 800; font-size: 0.78rem; color: var(--ink);
+      }
+
+      footer {
+        margin-top: 34px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      footer .foot-brand {
+        font-family: "Baloo 2", "Plus Jakarta Sans", sans-serif;
+        font-weight: 800; color: var(--ink); font-size: 0.95rem; letter-spacing: 0.03em;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a.link-card, a.product { transition: none; }
+        a.link-card:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg>
+
+      <!-- Profil -->
+      <header class="profile">
+        <div class="avatar">
+          <div class="avatar-inner">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Maskot kucing Midut">
+              <!-- telinga -->
+              <path d="M28 42 L22 16 L46 28 Z" fill="#ffffff"/>
+              <path d="M92 42 L98 16 L74 28 Z" fill="#ffffff"/>
+              <path d="M30 36 L27 23 L41 30 Z" fill="#ffb3c9"/>
+              <path d="M90 36 L93 23 L79 30 Z" fill="#ffb3c9"/>
+              <!-- hoodie mint -->
+              <path d="M34 120c0-20 11-30 26-30s26 10 26 30z" fill="#7fe7c4"/>
+              <path d="M50 92h20l-3 12h-14z" fill="#5fd3ab"/>
+              <!-- wajah -->
+              <ellipse cx="60" cy="58" rx="36" ry="32" fill="#ffffff"/>
+              <path d="M60 26c7 0 13 2 18 5-4 5-10 7-18 7s-14-2-18-7c5-3 11-5 18-5z" fill="#ffd9e4"/>
+              <!-- mata, hidung, mulut -->
+              <circle cx="46" cy="58" r="4" fill="#33222b"/>
+              <circle cx="74" cy="58" r="4" fill="#33222b"/>
+              <circle cx="47.5" cy="56.5" r="1.4" fill="#ffffff"/>
+              <circle cx="75.5" cy="56.5" r="1.4" fill="#ffffff"/>
+              <path d="M57 66h6l-3 4z" fill="#f06292"/>
+              <path d="M60 70c0 3-3 5-6 4M60 70c0 3 3 5 6 4" fill="none" stroke="#33222b" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- pipi merona -->
+              <circle cx="36" cy="68" r="6" fill="#ffb3c9" opacity="0.85"/>
+              <circle cx="84" cy="68" r="6" fill="#ffb3c9" opacity="0.85"/>
+              <!-- kumis -->
+              <path d="M14 62h14M16 72l13-3M106 62H92M104 72l-13-3" stroke="#d9c8d2" stroke-width="2" stroke-linecap="round"/>
+              <!-- tas apel pink -->
+              <path d="M88 96c2-4 7-5 10-2 4 4 3 12-1 17-2 3-5 4-7 3-1 0-2 0-3 0-2 1-5 0-7-3-4-5-5-13-1-17 3-3 7-2 9 2z" fill="#f2608f"/>
+              <path d="M88 94c0-3 1-5 3-7" fill="none" stroke="#7a4a21" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M89 88c-1-4 2-7 6-8 0 4-2 7-6 8z" fill="#4caf50"/>
+            </svg>
+          </div>
+        </div>
+        <h1>Store <span class="midut">Midut</span></h1>
+        <p class="handle">@JASEBMONEY di Telegram</p>
+        <p class="tagline">Jasa web &amp; bot custom — web bucin, undangan digital, web toko, link bio, dan bot Telegram. Semua bisa request sesuai maumu.</p>
+        <div class="badges">
+          <span class="badge"><b>Custom</b> bisa request</span>
+          <span class="badge">Bayar <b>QRIS</b></span>
+          <span class="badge">Dikerjakan <b>owner langsung</b></span>
+        </div>
+      </header>
+
+      <!-- Order -->
+      <nav class="links" aria-label="Link utama">
+        <a class="link-card primary" href="https://t.me/JASEBMONEYBOT">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Order di Sini</span>
+            <span class="link-sub">@JASEBMONEYBOT · katalog, harga, dan cara beli</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://t.me/ugaya">
+          <span class="ic mint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H4l2.3-2.9A8 8 0 1121 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Chat Owner Langsung</span>
+            <span class="link-sub">@ugaya · tanya-tanya dulu juga boleh</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://t.me/JASEBMONEY">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M17 8a4 4 0 010 8"/><path d="M6 13v5a2 2 0 004 0v-4"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Channel Store Midut</span>
+            <span class="link-sub">@JASEBMONEY · info produk dan promo terbaru</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </nav>
+
+      <!-- Contoh karya -->
+      <div class="section-head">
+        <h2>Lihat Contohnya</h2>
+        <span>ketuk untuk buka</span>
+      </div>
+      <nav class="links" style="margin-top:0" aria-label="Contoh karya">
+        <a class="link-card" href="https://jasebmoney.github.io/contoh-web-bucin/">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Contoh Web Bucin</span>
+            <span class="link-sub">Musik, surat cinta, foto, kupon cinta, animasi kucing</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-batak/">
+          <span class="ic gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Contoh Undangan Adat Batak</span>
+            <span class="link-sub">Musik gondang, galeri foto, hitung mundur, RSVP</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-banjar/">
+          <span class="ic mint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Contoh Undangan Adat Banjar</span>
+            <span class="link-sub">Musik lagu Banjar, galeri foto, amplop digital</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </nav>
+
+      <!-- Produk & harga -->
+      <div class="section-head">
+        <h2>Produk &amp; Harga</h2>
+        <span>satu harga, custom request</span>
+      </div>
+      <div class="products">
+        <a class="product" href="https://t.me/JASEBMONEYBOT">
+          <span class="product-info">
+            <span class="product-name">Web Bucin</span>
+            <span class="product-desc">Request musik, kata-kata, foto pasangan, warna tema</span>
+          </span>
+          <span class="price">Rp 25.000</span>
+        </a>
+        <a class="product" href="https://t.me/JASEBMONEYBOT">
+          <span class="product-info">
+            <span class="product-name">Undangan Digital</span>
+            <span class="product-desc">Umum, Batak, Banjar, atau adat lain · foto &amp; musik request</span>
+          </span>
+          <span class="price">Rp 80.000</span>
+        </a>
+        <a class="product" href="https://t.me/JASEBMONEYBOT">
+          <span class="product-info">
+            <span class="product-name">Web Toko</span>
+            <span class="product-desc">Nama toko &amp; katalog produkmu, keranjang, checkout WhatsApp</span>
+          </span>
+          <span class="price">Rp 35.000</span>
+        </a>
+        <a class="product" href="https://t.me/ugaya">
+          <span class="product-info">
+            <span class="product-name">Link Bio</span>
+            <span class="product-desc">Satu halaman untuk semua link kamu — seperti halaman ini</span>
+          </span>
+          <span class="price ask">tanya owner</span>
+        </a>
+        <a class="product" href="https://t.me/ugaya">
+          <span class="product-info">
+            <span class="product-name">Menu Digital QR</span>
+            <span class="product-desc">Menu warung atau kafe yang dibuka dari QR</span>
+          </span>
+          <span class="price ask">tanya owner</span>
+        </a>
+        <a class="product" href="https://t.me/ugaya">
+          <span class="product-info">
+            <span class="product-name">Bot Telegram Custom</span>
+            <span class="product-desc">Bot toko, game grup, penjaga grup, dan lainnya sesuai request</span>
+          </span>
+          <span class="price ask">tanya owner</span>
+        </a>
+      </div>
+
+      <!-- Cara order -->
+      <aside class="note">
+        <strong>Cara order</strong>
+        Pilih produknya, chat owner atau bot jualan, ceritakan mau custom seperti apa — nama, foto, musik, warna, dan isi halamannya bisa request. Bayar, kirim bukti, lalu order kamu dikerjakan owner langsung.
+        <div class="pay-methods">
+          <span>QRIS</span>
+          <span>USDT</span>
+          <span>TON</span>
+        </div>
+      </aside>
+
+      <footer>
+        <span class="foot-brand">STORE MIDUT</span><br />
+        Semua link resmi ada di halaman ini — hati-hati akun tiruan.
+      </footer>
+
+    </main>
+  </body>
+</html>
