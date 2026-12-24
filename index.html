@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Store Midut — Semua Link</title>
+    <title>JASEBMONEY · Store Midut · MONEY USERNAME — Semua Link</title>
+    <meta name="description" content="Satu link buat semuanya: JASEBMONEY (userbot & jasa sebar LPM), MONEY USERNAME (username Telegram), dan Store Midut (jasa web & bot custom)." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,10 +26,13 @@
         --mint-deep: #2fbf94;
         --mint-soft: rgba(127, 231, 196, 0.14);
         --gold: #ffd166;
+        --gold-soft: rgba(255, 209, 102, 0.15);
+        --wa: #25d366;
+        --wa-deep: #128c4b;
         --shadow: 0 12px 30px rgba(2, 6, 24, 0.45);
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
       body {
         margin: 0;
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -101,7 +105,7 @@
       }
       .tagline {
         margin: 12px auto 0;
-        max-width: 350px;
+        max-width: 370px;
         color: var(--ink-soft);
         font-size: 0.95rem;
       }
@@ -121,6 +125,7 @@
 
       /* ---------- Tombol link ---------- */
       .links { margin-top: 28px; display: grid; gap: 12px; }
+      .links.tight { margin-top: 0; }
       a.link-card {
         display: flex; align-items: center; gap: 14px;
         min-height: 66px;
@@ -135,7 +140,9 @@
       }
       a.link-card:hover { transform: translateY(-2px); border-color: var(--pink); }
       a.link-card:active { transform: translateY(0); }
-      a.link-card:focus-visible, a.product:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+      a.link-card:focus-visible, a.product:focus-visible, a.contact-btn:focus-visible {
+        outline: 3px solid var(--mint); outline-offset: 2px;
+      }
       .ic {
         flex: 0 0 auto;
         width: 45px; height: 45px;
@@ -145,13 +152,24 @@
         color: var(--pink);
       }
       .ic.mint { background: var(--mint-soft); color: var(--mint); }
-      .ic.gold { background: rgba(255, 209, 102, 0.15); color: var(--gold); }
+      .ic.gold { background: var(--gold-soft); color: var(--gold); }
+      .ic.wa { background: rgba(37, 211, 102, 0.16); color: var(--wa); }
       .ic svg { width: 24px; height: 24px; }
       .link-text { flex: 1 1 auto; min-width: 0; }
       .link-title { font-weight: 800; font-size: 1rem; display: block; }
       .link-sub { font-size: 0.83rem; color: var(--ink-soft); display: block; }
       .arrow { flex: 0 0 auto; color: var(--ink-soft); }
       .arrow svg { width: 20px; height: 20px; display: block; }
+      .brand-tag {
+        flex: 0 0 auto;
+        font-size: 0.72rem; font-weight: 800;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
       a.link-card.primary {
         background: linear-gradient(120deg, var(--pink-deep), #f06292);
         border-color: transparent;
@@ -160,21 +178,76 @@
       a.link-card.primary .link-sub { color: rgba(255,255,255,0.88); }
       a.link-card.primary .ic { background: rgba(255,255,255,0.2); color: #ffffff; }
       a.link-card.primary .arrow { color: rgba(255,255,255,0.85); }
+      a.link-card.wa-card {
+        background: linear-gradient(120deg, var(--wa-deep), #1ebe5d);
+        border-color: transparent;
+        color: #ffffff;
+      }
+      a.link-card.wa-card .link-sub { color: rgba(255,255,255,0.9); }
+      a.link-card.wa-card .ic { background: rgba(255,255,255,0.2); color: #ffffff; }
+      a.link-card.wa-card .arrow { color: rgba(255,255,255,0.85); }
+      a.link-card.wa-card:hover { border-color: var(--wa); }
+
+      /* ---------- Kontak cepat ---------- */
+      .contact-row {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      a.contact-btn {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 54px;
+        padding: 12px 10px;
+        border-radius: 15px;
+        font-weight: 800; font-size: 0.92rem;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: transform 0.15s ease;
+      }
+      a.contact-btn:hover { transform: translateY(-2px); }
+      a.contact-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
+      a.contact-btn.wa-btn {
+        background: linear-gradient(120deg, var(--wa-deep), #1ebe5d);
+        color: #ffffff;
+      }
+      a.contact-btn.tg-btn {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      a.contact-btn.tg-btn svg { color: var(--mint); }
 
       /* ---------- Judul bagian ---------- */
+      section.brand { scroll-margin-top: 18px; }
       .section-head {
-        margin: 36px 4px 14px;
+        margin: 40px 4px 14px;
         display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
       }
       .section-head h2 {
         margin: 0;
         font-family: "Baloo 2", "Plus Jakarta Sans", sans-serif;
         font-size: 1.3rem; font-weight: 800;
+        line-height: 1.15;
       }
+      .section-head h2 .accent-pink { color: var(--pink); }
+      .section-head h2 .accent-mint { color: var(--mint); }
+      .section-head h2 .accent-gold { color: var(--gold); }
       .section-head span { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; text-align: right; }
+      .section-desc {
+        margin: -6px 4px 14px;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+      .sub-head {
+        margin: 22px 4px 10px;
+        font-family: "Baloo 2", "Plus Jakarta Sans", sans-serif;
+        font-size: 1.05rem; font-weight: 800;
+      }
 
       /* ---------- Produk ---------- */
-      .products { display: grid; gap: 10px; }
+      .products { display: grid; gap: 10px; margin-top: 12px; }
       a.product {
         display: flex; align-items: center; gap: 12px;
         min-height: 62px;
@@ -191,19 +264,19 @@
       .product-name { font-weight: 800; font-size: 0.96rem; display: block; }
       .product-desc { font-size: 0.8rem; color: var(--ink-soft); display: block; }
       .price {
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        max-width: 46%;
         text-align: right;
         font-weight: 800;
         font-size: 0.95rem;
         color: var(--mint);
-        white-space: nowrap;
       }
-      .price small { display: block; font-weight: 600; font-size: 0.7rem; color: var(--ink-soft); }
+      .price small { display: block; font-weight: 600; font-size: 0.72rem; color: var(--ink-soft); }
       .price.ask { color: var(--pink); font-size: 0.85rem; }
 
       /* ---------- Catatan ---------- */
       .note {
-        margin-top: 28px;
+        margin-top: 16px;
         background: var(--surface-2);
         border: 1px dashed var(--mint-deep);
         border-radius: 15px;
@@ -212,6 +285,7 @@
         color: var(--ink-soft);
       }
       .note strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 0.94rem; }
+      .note a { color: var(--mint); font-weight: 700; }
       .pay-methods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
       .pay-methods span {
         background: var(--surface);
@@ -222,7 +296,7 @@
       }
 
       footer {
-        margin-top: 34px;
+        margin-top: 36px;
         text-align: center;
         font-size: 0.8rem;
         color: var(--ink-soft);
@@ -232,9 +306,14 @@
         font-weight: 800; color: var(--ink); font-size: 0.95rem; letter-spacing: 0.03em;
       }
 
+      @media (max-width: 380px) {
+        .brand-tag { display: none; }
+        .price { max-width: 42%; font-size: 0.9rem; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        a.link-card, a.product { transition: none; }
-        a.link-card:hover { transform: none; }
+        html { scroll-behavior: auto; }
+        a.link-card, a.product, a.contact-btn { transition: none; }
+        a.link-card:hover, a.contact-btn:hover { transform: none; }
       }
     </style>
   </head>
@@ -277,155 +356,378 @@
             </svg>
           </div>
         </div>
-        <h1>Store <span class="midut">Midut</span></h1>
-        <p class="handle">@JASEBMONEY di Telegram</p>
-        <p class="tagline">Jasa web &amp; bot custom — web bucin, undangan digital, web toko, link bio, dan bot Telegram. Semua bisa request sesuai maumu.</p>
+        <h1>Semua Link <span class="midut">Midut</span></h1>
+        <p class="handle">&#9825; JASEBMONEY &middot; Store Midut &middot; MONEY USERNAME &#9825;</p>
+        <p class="tagline">Satu link buat semuanya: userbot &amp; jasa sebar LPM, username Telegram siap pakai, sampai jasa web &amp; bot custom. Tinggal pilih mau yang mana.</p>
         <div class="badges">
-          <span class="badge"><b>Custom</b> bisa request</span>
+          <span class="badge">Userbot mulai <b>Rp3.000</b></span>
           <span class="badge">Bayar <b>QRIS</b></span>
-          <span class="badge">Dikerjakan <b>owner langsung</b></span>
+          <span class="badge">Web mulai <b>Rp5.000</b></span>
         </div>
       </header>
 
-      <!-- Order -->
-      <nav class="links" aria-label="Link utama">
-        <a class="link-card primary" href="https://t.me/JASEBMONEYBOT">
+      <!-- Tiga brand -->
+      <nav class="links" aria-label="Pilih toko">
+        <a class="link-card" href="#jasebmoney">
           <span class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 11 5V5L7 10H3z"/><path d="M7 15v4a2 2 0 0 0 4 0v-3"/><path d="M21 9a4 4 0 0 1 0 6"/></svg>
           </span>
           <span class="link-text">
-            <span class="link-title">Order di Sini</span>
-            <span class="link-sub">@JASEBMONEYBOT · katalog, harga, dan cara beli</span>
+            <span class="link-title">JASEBMONEY</span>
+            <span class="link-sub">Userbot, jasa sebar LPM &amp; sniper username</span>
           </span>
+          <span class="brand-tag">@JASEBMONEY</span>
           <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
 
-        <a class="link-card" href="https://t.me/ugaya">
-          <span class="ic mint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H4l2.3-2.9A8 8 0 1121 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
-          </span>
-          <span class="link-text">
-            <span class="link-title">Chat Owner Langsung</span>
-            <span class="link-sub">@ugaya · tanya-tanya dulu juga boleh</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-
-        <a class="link-card" href="https://t.me/JASEBMONEY">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M17 8a4 4 0 010 8"/><path d="M6 13v5a2 2 0 004 0v-4"/></svg>
-          </span>
-          <span class="link-text">
-            <span class="link-title">Channel Store Midut</span>
-            <span class="link-sub">@JASEBMONEY · info produk dan promo terbaru</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-      </nav>
-
-      <!-- Contoh karya -->
-      <div class="section-head">
-        <h2>Lihat Contohnya</h2>
-        <span>ketuk untuk buka</span>
-      </div>
-      <nav class="links" style="margin-top:0" aria-label="Contoh karya">
-        <a class="link-card" href="https://jasebmoney.github.io/contoh-web-bucin/">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>
-          </span>
-          <span class="link-text">
-            <span class="link-title">Contoh Web Bucin</span>
-            <span class="link-sub">Musik, surat cinta, foto, kupon cinta, animasi kucing</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-
-        <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-batak/">
+        <a class="link-card" href="#moneyusn">
           <span class="ic gold">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.4 7.2"/></svg>
           </span>
           <span class="link-text">
-            <span class="link-title">Contoh Undangan Adat Batak</span>
-            <span class="link-sub">Musik gondang, galeri foto, hitung mundur, RSVP</span>
+            <span class="link-title">MONEY USERNAME</span>
+            <span class="link-sub">Username Telegram Idol, Mulchar, Anime &amp; lainnya</span>
           </span>
+          <span class="brand-tag">@moneyusn</span>
           <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
 
-        <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-banjar/">
+        <a class="link-card" href="#store-midut">
           <span class="ic mint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.2-3h13.6L20 7"/><path d="M4 7h16v3a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0V7z"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg>
           </span>
           <span class="link-text">
-            <span class="link-title">Contoh Undangan Adat Banjar</span>
-            <span class="link-sub">Musik lagu Banjar, galeri foto, amplop digital</span>
+            <span class="link-title">Store Midut</span>
+            <span class="link-sub">Jasa web, bot custom, undangan digital &amp; edit foto</span>
           </span>
+          <span class="brand-tag">mulai Rp5.000</span>
           <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
       </nav>
 
-      <!-- Produk & harga -->
-      <div class="section-head">
-        <h2>Produk &amp; Harga</h2>
-        <span>satu harga, custom request</span>
-      </div>
-      <div class="products">
-        <a class="product" href="https://t.me/JASEBMONEYBOT">
-          <span class="product-info">
-            <span class="product-name">Web Bucin</span>
-            <span class="product-desc">Request musik, kata-kata, foto pasangan, warna tema</span>
-          </span>
-          <span class="price">Rp 25.000</span>
+      <!-- Kontak cepat -->
+      <div class="contact-row">
+        <a class="contact-btn wa-btn" href="https://wa.me/6283896344693">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5 2.5 1c-.3 1.2-1.3 2-2.5 2C10.5 16.5 7.5 13.5 7.5 8.5c0-1.2.8-2.2 2-2.5l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>
+          WhatsApp Store Midut
         </a>
-        <a class="product" href="https://t.me/JASEBMONEYBOT">
-          <span class="product-info">
-            <span class="product-name">Undangan Digital</span>
-            <span class="product-desc">Umum, Batak, Banjar, atau adat lain · foto &amp; musik request</span>
-          </span>
-          <span class="price">Rp 80.000</span>
-        </a>
-        <a class="product" href="https://t.me/JASEBMONEYBOT">
-          <span class="product-info">
-            <span class="product-name">Web Toko</span>
-            <span class="product-desc">Nama toko &amp; katalog produkmu, keranjang, checkout WhatsApp</span>
-          </span>
-          <span class="price">Rp 35.000</span>
-        </a>
-        <a class="product" href="https://t.me/ugaya">
-          <span class="product-info">
-            <span class="product-name">Link Bio</span>
-            <span class="product-desc">Satu halaman untuk semua link kamu — seperti halaman ini</span>
-          </span>
-          <span class="price ask">tanya owner</span>
-        </a>
-        <a class="product" href="https://t.me/ugaya">
-          <span class="product-info">
-            <span class="product-name">Menu Digital QR</span>
-            <span class="product-desc">Menu warung atau kafe yang dibuka dari QR</span>
-          </span>
-          <span class="price ask">tanya owner</span>
-        </a>
-        <a class="product" href="https://t.me/ugaya">
-          <span class="product-info">
-            <span class="product-name">Bot Telegram Custom</span>
-            <span class="product-desc">Bot toko, game grup, penjaga grup, dan lainnya sesuai request</span>
-          </span>
-          <span class="price ask">tanya owner</span>
+        <a class="contact-btn tg-btn" href="https://t.me/ugaya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+          Telegram @ugaya
         </a>
       </div>
 
-      <!-- Cara order -->
-      <aside class="note">
-        <strong>Cara order</strong>
-        Pilih produknya, chat owner atau bot jualan, ceritakan mau custom seperti apa — nama, foto, musik, warna, dan isi halamannya bisa request. Bayar, kirim bukti, lalu order kamu dikerjakan owner langsung.
-        <div class="pay-methods">
-          <span>QRIS</span>
-          <span>USDT</span>
-          <span>TON</span>
+      <!-- ================= JASEBMONEY ================= -->
+      <section class="brand" id="jasebmoney" aria-label="JASEBMONEY">
+        <div class="section-head">
+          <h2>JASEB<span class="accent-pink">MONEY</span></h2>
+          <span>userbot &amp; jaseb LPM</span>
         </div>
-      </aside>
+        <p class="section-desc">Userbot buat promo otomatis, jasa sebar wording ke grup LPM, dan sniper username. Order langsung lewat bot, bayar QRIS.</p>
+
+        <nav class="links tight" aria-label="Link JASEBMONEY">
+          <a class="link-card primary" href="https://t.me/JASEBMONEYBOT">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Order via Bot</span>
+              <span class="link-sub">@JASEBMONEYBOT · pilih paket, bayar QRIS, langsung diproses</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="link-card" href="https://t.me/JASEBMONEY">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 11 5V5L7 10H3z"/><path d="M7 15v4a2 2 0 0 0 4 0v-3"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Channel JASEBMONEY</span>
+              <span class="link-sub">@JASEBMONEY · info promo, stok &amp; username terjual</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+
+        <div class="products">
+          <a class="product" href="https://t.me/JASEBMONEYBOT">
+            <span class="product-info">
+              <span class="product-name">Userbot Biasa</span>
+              <span class="product-desc">Promo otomatis ke grup pilihanmu, atur sendiri wording &amp; jedanya</span>
+            </span>
+            <span class="price">Rp3.000<small>/minggu</small><small>Rp7.000/bulan</small><small>Rp10.000/bulan garansi</small></span>
+          </a>
+          <a class="product" href="https://t.me/JASEBMONEYBOT">
+            <span class="product-info">
+              <span class="product-name">Userbot Premium</span>
+              <span class="product-desc">Userbot Biasa + Seller Auto buat balas WTB &amp; jualan otomatis</span>
+            </span>
+            <span class="price">Rp25.000<small>/minggu</small><small>Rp75.000/bulan</small><small>Rp150.000/bulan garansi</small></span>
+          </a>
+          <a class="product" href="https://t.me/JASEBMONEYBOT">
+            <span class="product-info">
+              <span class="product-name">Jaseb LPM</span>
+              <span class="product-desc">Wording kamu disebar ke grup-grup LPM aktif member besar</span>
+            </span>
+            <span class="price">mulai Rp4.000</span>
+          </a>
+          <a class="product" href="https://t.me/JASEBMONEYBOT">
+            <span class="product-info">
+              <span class="product-name">Request LPM</span>
+              <span class="product-desc">Minta daftar LPM sesuai kebutuhan jualanmu</span>
+            </span>
+            <span class="price">Rp500<small>/LPM</small></span>
+          </a>
+          <a class="product" href="https://t.me/JASEBMONEYBOT">
+            <span class="product-info">
+              <span class="product-name">Sniper Username</span>
+              <span class="product-desc">Pantau &amp; klaim username Telegram incaranmu otomatis</span>
+            </span>
+            <span class="price">Rp25.000<small>/hari</small><small>s.d. Rp350.000/bulan</small></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= MONEY USERNAME ================= -->
+      <section class="brand" id="moneyusn" aria-label="MONEY USERNAME">
+        <div class="section-head">
+          <h2>MONEY <span class="accent-gold">USERNAME</span></h2>
+          <span>@moneyusn</span>
+        </div>
+        <p class="section-desc">Username Telegram aesthetic siap pakai. Lihat stoknya di etalase, belinya lewat bot — bisa sekalian beberapa username dalam satu keranjang, bayar QRIS sekali.</p>
+
+        <nav class="links tight" aria-label="Link MONEY USERNAME">
+          <a class="link-card" href="https://t.me/moneyusn">
+            <span class="ic gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.4 7.2"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Etalase Username</span>
+              <span class="link-sub">@moneyusn · username ready &amp; harganya, update tiap hari</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="link-card primary" href="https://t.me/Mrktusernamebot">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Beli Username di Sini</span>
+              <span class="link-sub">@Mrktusernamebot · bayar QRIS, transfer resmi jadi milikmu</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+
+        <div class="products">
+          <a class="product" href="https://t.me/moneyusn">
+            <span class="product-info">
+              <span class="product-name">Username Idol</span>
+              <span class="product-desc">Nama idol K-pop &amp; selebriti, cocok buat akun BA / RP</span>
+            </span>
+            <span class="price ask">cek etalase</span>
+          </a>
+          <a class="product" href="https://t.me/moneyusn">
+            <span class="product-info">
+              <span class="product-name">Mulchar Indonesia</span>
+              <span class="product-desc">Kata umum aesthetic bahasa Indonesia</span>
+            </span>
+            <span class="price ask">cek etalase</span>
+          </a>
+          <a class="product" href="https://t.me/moneyusn">
+            <span class="product-info">
+              <span class="product-name">Mulchar Inggris</span>
+              <span class="product-desc">Kata umum aesthetic bahasa Inggris</span>
+            </span>
+            <span class="price ask">cek etalase</span>
+          </a>
+          <a class="product" href="https://t.me/moneyusn">
+            <span class="product-info">
+              <span class="product-name">Username Anime</span>
+              <span class="product-desc">Karakter &amp; kata-kata anime favoritmu</span>
+            </span>
+            <span class="price ask">cek etalase</span>
+          </a>
+          <a class="product" href="https://t.me/moneyusn">
+            <span class="product-info">
+              <span class="product-name">Tumbuhan &amp; Alam</span>
+              <span class="product-desc">Buah, bunga, dan kata-kata alam yang cantik</span>
+            </span>
+            <span class="price ask">cek etalase</span>
+          </a>
+        </div>
+
+        <aside class="note">
+          <strong>Cara beli username</strong>
+          Join dulu <a href="https://t.me/JASEBMONEY">@JASEBMONEY</a> &amp; <a href="https://t.me/moneyusn">@moneyusn</a>, pilih username di <a href="https://t.me/Mrktusernamebot">@Mrktusernamebot</a>, bayar QRIS, lalu username ditransfer resmi lewat channel ke akunmu. Aman &amp; langsung jadi milikmu.
+        </aside>
+      </section>
+
+      <!-- ================= Store Midut ================= -->
+      <section class="brand" id="store-midut" aria-label="Store Midut">
+        <div class="section-head">
+          <h2>Store <span class="accent-mint">Midut</span></h2>
+          <span>jasa web &amp; bot custom</span>
+        </div>
+        <p class="section-desc">Jasa pembuatan web, bot Telegram &amp; WhatsApp, undangan digital, link bio, dan edit foto profil / banner channel. Semua bisa request sesuai keinginanmu.</p>
+
+        <nav class="links tight" aria-label="Order Store Midut">
+          <a class="link-card wa-card" href="https://wa.me/6283896344693">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5 2.5 1c-.3 1.2-1.3 2-2.5 2C10.5 16.5 7.5 13.5 7.5 8.5c0-1.2.8-2.2 2-2.5l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Order via WhatsApp</span>
+              <span class="link-sub">WhatsApp Bisnis Store Midut · katalog &amp; harga ada di profil</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="link-card" href="https://t.me/ugaya">
+            <span class="ic mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Order via Telegram</span>
+              <span class="link-sub">Chat owner @ugaya · tanya-tanya dulu juga boleh</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+
+        <h3 class="sub-head">Lihat Contohnya</h3>
+        <nav class="links tight" aria-label="Contoh karya Store Midut">
+          <a class="link-card" href="https://jasebmoney.github.io/contoh-web-bucin/">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Contoh Web Bucin</span>
+              <span class="link-sub">Musik, surat cinta, foto, kupon cinta, animasi kucing</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-batak/">
+            <span class="ic gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Contoh Undangan Adat Batak</span>
+              <span class="link-sub">Musik gondang, galeri foto, hitung mundur, RSVP</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="link-card" href="https://jasebmoney.github.io/contoh-undangan-adat-banjar/">
+            <span class="ic mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Contoh Undangan Adat Banjar</span>
+              <span class="link-sub">Musik lagu Banjar, galeri foto, amplop digital</span>
+            </span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+
+        <h3 class="sub-head">Katalog &amp; Harga</h3>
+        <div class="products" style="margin-top:0">
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Edit%20Foto%20Profil%20%2F%20Banner%20Channel">
+            <span class="product-info">
+              <span class="product-name">Edit Foto Profil / Banner Channel</span>
+              <span class="product-desc">Edit foto profil atau banner channel jadi aesthetic · request tema, warna, dan tulisan</span>
+            </span>
+            <span class="price">Rp5.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Ucapan%20Hari%20Raya">
+            <span class="product-info">
+              <span class="product-name">Web Ucapan Hari Raya</span>
+              <span class="product-desc">Satu tema pilihanmu: Lebaran, Natal, atau Tahun Baru · nama &amp; kata-kata request</span>
+            </span>
+            <span class="price">Rp10.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Donasi">
+            <span class="product-info">
+              <span class="product-name">Web Donasi</span>
+              <span class="product-desc">Buat live kamu · target donasi, papan donatur, tombol ke Saweria kamu</span>
+            </span>
+            <span class="price">Rp20.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Bucin%20%2F%20Anniversary">
+            <span class="product-info">
+              <span class="product-name">Web Bucin / Anniversary</span>
+              <span class="product-desc">Galeri foto berdua, surat bisa request, musik pilihanmu</span>
+            </span>
+            <span class="price">Rp25.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Ulang%20Tahun">
+            <span class="product-info">
+              <span class="product-name">Web Ulang Tahun</span>
+              <span class="product-desc">Kue lilin bisa ditiup, surat ucapan, galeri foto, musik, kotak kado kejutan</span>
+            </span>
+            <span class="price">Rp25.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Galeri%20Kenangan%20%2F%20Album%20Digital">
+            <span class="product-info">
+              <span class="product-name">Web Galeri Kenangan / Album Digital</span>
+              <span class="product-desc">Galeri per bab, cerita tiap foto, surat kenangan, garis waktu, musik lembut</span>
+            </span>
+            <span class="price">Rp25.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Toko%20Online">
+            <span class="product-info">
+              <span class="product-name">Web Toko Online</span>
+              <span class="product-desc">Katalog produk, pencarian, keranjang, checkout ke WhatsApp kamu</span>
+            </span>
+            <span class="price">Rp35.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Link%20Bio">
+            <span class="product-info">
+              <span class="product-name">Link Bio</span>
+              <span class="product-desc">Satu link buat semua sosmed &amp; tokomu — seperti halaman ini</span>
+            </span>
+            <span class="price">Rp35.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Web%20Portofolio%20CV">
+            <span class="product-info">
+              <span class="product-name">Web Portofolio CV</span>
+              <span class="product-desc">Portofolio dan CV online dengan namamu sendiri</span>
+            </span>
+            <span class="price">Rp50.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Bot%20Telegram%20Custom">
+            <span class="product-info">
+              <span class="product-name">Bot Telegram Custom</span>
+              <span class="product-desc">Bot toko, game grup, penjaga grup, dan lainnya sesuai request</span>
+            </span>
+            <span class="price">mulai Rp50.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Undangan%20Digital">
+            <span class="product-info">
+              <span class="product-name">Undangan Digital</span>
+              <span class="product-desc">Umum, Batak, Banjar, atau adat lain · foto &amp; musik request</span>
+            </span>
+            <span class="price">Rp80.000</span>
+          </a>
+          <a class="product" href="https://wa.me/6283896344693?text=Halo%20Store%20Midut%2C%20saya%20mau%20order%20Bot%20WhatsApp%20Custom">
+            <span class="product-info">
+              <span class="product-name">Bot WhatsApp Custom</span>
+              <span class="product-desc">Bot WhatsApp sesuai kebutuhan tokomu, bisa request fitur</span>
+            </span>
+            <span class="price">mulai Rp100.000</span>
+          </a>
+        </div>
+
+        <aside class="note">
+          <strong>Cara order Store Midut</strong>
+          Ketuk produknya atau chat WhatsApp / Telegram di atas, ceritakan mau custom seperti apa — nama, foto, musik, warna, dan isi halamannya bisa request. Bayar, kirim bukti, lalu order kamu dikerjakan owner langsung.
+          <div class="pay-methods">
+            <span>QRIS</span>
+            <span>USDT</span>
+            <span>TON</span>
+          </div>
+        </aside>
+      </section>
 
       <footer>
-        <span class="foot-brand">STORE MIDUT</span><br />
+        <span class="foot-brand">JASEBMONEY &middot; STORE MIDUT &middot; MONEY USERNAME</span><br />
         Semua link resmi ada di halaman ini — hati-hati akun tiruan.
       </footer>
 
